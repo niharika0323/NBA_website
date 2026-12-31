@@ -365,7 +365,6 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
                     disabled={isSubmitting}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="+91 XXXXX XXXXX"
                     className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass disabled:bg-slate-50"
                   />
                 </div>
@@ -379,7 +378,6 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
                     disabled={isSubmitting}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
                     className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass disabled:bg-slate-50"
                   />
                 </div>
