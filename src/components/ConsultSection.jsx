@@ -9,13 +9,13 @@ function ConsultSection({ onOpenConsult }) {
   const office = FIRM_INFO.offices[activeTab];
 
   return (
-    <section id="contact" className="bg-white py-16 sm:py-20 md:py-24 border-b border-slate-200/80">
+    <section id="contact" className="bg-ivory py-16 sm:py-20 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Column: Direct Contact */}
           <Reveal className="lg:col-span-6">
             <div className="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-3">
-              05 &mdash; Consult Us
+              06 &mdash; Consult Us
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy mb-5">
               Speak with our counsel.
@@ -83,9 +83,9 @@ function ConsultSection({ onOpenConsult }) {
 
           {/* Right Column: Interactive Office Tabs Card */}
           <Reveal delay={100} className="lg:col-span-6">
-            <div className="bg-ivory rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+            <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
               {/* Office Tab Toggle */}
-              <div className="flex rounded-lg bg-white p-1 border border-slate-200 mb-6" role="tablist">
+              <div className="flex rounded-lg bg-ivory p-1 border border-slate-200 mb-6" role="tablist">
                 <button
                   type="button"
                   role="tab"
@@ -130,7 +130,7 @@ function ConsultSection({ onOpenConsult }) {
                     </span>
                   ))}
                 </p>
-                <div className="text-xs text-slate-500 bg-white rounded-lg border border-slate-200/80 p-3.5 mb-4">
+                <div className="text-xs text-slate-500 bg-ivory rounded-lg border border-slate-200/80 p-3.5 mb-4">
                   {office.note}
                 </div>
                 <a

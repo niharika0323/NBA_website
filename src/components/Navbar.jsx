@@ -18,7 +18,7 @@ function Navbar({ onOpenConsult }) {
 
   useEffect(() => {
     let rafId = null;
-    const sectionIds = ['about', 'practice', 'team', 'contact', 'insights'];
+    const sectionIds = ['about', 'practice', 'team', 'insights', 'contact'];
 
     const updateProgress = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;

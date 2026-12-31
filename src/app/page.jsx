@@ -95,8 +95,8 @@ export default function HomePage() {
         <PracticeAreas onSelectPractice={setActivePracticeIdx} />
         <ForumsMarquee />
         <FirmSection />
-        <ConsultSection onOpenConsult={handleOpenConsult} />
         <LegalInsights onSelectArticle={setActiveArticleIdx} />
+        <ConsultSection onOpenConsult={handleOpenConsult} />
       </main>
 
       <Footer

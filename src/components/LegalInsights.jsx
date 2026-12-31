@@ -6,13 +6,13 @@ import Reveal from '@/components/Reveal';
 
 function LegalInsights({ onSelectArticle }) {
   return (
-    <section id="insights" className="bg-ivory py-16 sm:py-20 md:py-24">
+    <section id="insights" className="bg-white py-16 sm:py-20 md:py-24 border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
               <div className="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-3">
-                06 &mdash; Journal
+                05 &mdash; Journal
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy">
                 Legal Insights
