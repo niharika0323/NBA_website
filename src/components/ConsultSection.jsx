@@ -130,9 +130,21 @@ function ConsultSection({ onOpenConsult }) {
                     </span>
                   ))}
                 </p>
-                <div className="text-xs text-slate-500 bg-white rounded-lg border border-slate-200/80 p-3.5">
+                <div className="text-xs text-slate-500 bg-white rounded-lg border border-slate-200/80 p-3.5 mb-4">
                   {office.note}
                 </div>
+                <a
+                  href={office.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-brass transition"
+                >
+                  <svg className="w-4 h-4 text-brass" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  View Directions on Google Maps &rarr;
+                </a>
               </div>
 
               {/* Working Hours */}

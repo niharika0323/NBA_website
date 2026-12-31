@@ -14,13 +14,25 @@ const NAV_LINKS = [
 function Navbar({ onOpenConsult }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState('#about');
 
   useEffect(() => {
     let rafId = null;
+    const sectionIds = ['about', 'practice', 'team', 'contact', 'insights'];
+
     const updateProgress = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
       setScrollProgress(progress);
+
+      const scrollPos = window.scrollY + 140;
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(`#${sectionIds[i]}`);
+          break;
+        }
+      }
       rafId = null;
     };
 
@@ -74,11 +86,22 @@ function Navbar({ onOpenConsult }) {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80">
-            {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="hover:text-brass transition py-1">
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeSection === link.href;
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className={`py-1 transition border-b-2 ${
+                    isActive
+                      ? 'text-brass border-brass'
+                      : 'border-transparent hover:text-brass'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right CTA + Mobile Menu Button */}

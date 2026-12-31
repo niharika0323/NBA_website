@@ -11,6 +11,7 @@ export const FIRM_INFO = {
       title: 'Pacific Business Park',
       lines: ['B-139, Pacific Business Park,', 'Sahibabad, Ghaziabad,', 'Uttar Pradesh – 201010'],
       note: 'Ideal for client conferences, corporate briefings, document review, and pre-litigation consultations.',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=B-139+Pacific+Business+Park+Sahibabad+Ghaziabad+201010',
       footerLine: 'B-139, Pacific Business Park, Sahibabad, Ghaziabad, U.P. – 201010',
     },
     chamber: {
@@ -18,6 +19,7 @@ export const FIRM_INFO = {
       title: 'Karkardooma Courts',
       lines: ['E-203, Lawyers Chambers,', 'Karkardooma Court Complex,', 'Delhi – 110032'],
       note: 'Court-day appearances, urgent bail filings, case-file inspections, and brief conferences by prior appointment.',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Karkardooma+Court+Complex+Delhi+110032',
       footerLine: 'E-203, Lawyers Chambers, Karkardooma Court, Delhi – 110032',
     },
   },
