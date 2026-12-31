@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Associate — Legal Consultants &amp; Advocates</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0F1E36',
+              light: '#162A4A',
+              dark: '#0A1526',
+            },
+            brass: {
+              DEFAULT: '#B08D57',
+              light: '#C8A978',
+              dark: '#8F7041',
+            },
+            ivory: '#F8F7F4',
+            slatecharcoal: '#1E293B',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Libre Baskerville"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1E293B;
+      background-color: #F8F7F4;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Seamless Courts & Tribunals Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Editorial Card Hover */
+    .practice-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .practice-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(15, 30, 54, 0.14);
+      border-color: #B08D57;
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-backdrop {
+      backdrop-filter: blur(4px);
+      background-color: rgba(10, 21, 38, 0.72);
+    }
+
+    .modal-enter {
+      animation: modalFadeIn 0.22s ease-out forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Custom Scrollbar for Modals */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F1F0EC;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #B08D57;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brass/20 selection:text-navy">
+
+  <!-- ==================== 1. STICKY HEADER & NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-full border border-brass/70 bg-navy-light flex items-center justify-center group-hover:border-brass transition">
+            <!-- Minimal SVG Scales of Justice -->
+            <svg class="w-5 h-5 text-brass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M7 21h10"></path>
+              <path d="M5 7h14"></path>
+              <path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7Z"></path>
+              <path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7Z"></path>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-white">NBA Associate</div>
+            <div class="text-[10px] tracking-[0.22em] uppercase text-brass font-medium">Legal Consultants</div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80">
+          <a href="#about" class="hover:text-brass transition">About Us</a>
+          <a href="#team" class="hover:text-brass transition">Founders &amp; Team</a>
+          <a href="#practice" class="hover:text-brass transition">Practice Areas</a>
+          <a href="#insights" class="hover:text-brass transition">Legal Insights</a>
+          <a href="#contact" class="hover:text-brass transition">Contact</a>
+        </nav>
+
+        <!-- Right CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openConsultModal()"
+            class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-brass hover:bg-brass-light text-navy font-semibold text-sm tracking-wide transition shadow-sm"
+          >
+            Consult Us
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden p-2.5 rounded-md border border-white/15 text-white hover:border-brass hover:text-brass transition"
+            aria-label="Toggle Navigation Menu"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-navy-dark border-t border-white/10">
+      <div class="px-4 py-4 space-y-2 text-sm font-medium">
+        <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-md text-white/85 hover:bg-white/5 hover:text-brass">About Us</a>
+        <a href="#team" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-md text-white/85 hover:bg-white/5 hover:text-brass">Founders &amp; Team</a>
+        <a href="#practice" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-md text-white/85 hover:bg-white/5 hover:text-brass">Practice Areas</a>
+        <a href="#insights" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-md text-white/85 hover:bg-white/5 hover:text-brass">Legal Insights</a>
+        <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-md text-white/85 hover:bg-white/5 hover:text-brass">Contact</a>
+        <button
+          type="button"
+          onclick="closeMobileMenu(); openConsultModal();"
+          class="w-full mt-2 px-4 py-3 rounded-md bg-brass text-navy font-semibold text-center hover:bg-brass-light transition"
+        >
+          Consult Us
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== 2. HERO BAND & CREDIBILITY METRICS ==================== -->
+    <section id="about" class="bg-navy text-white relative overflow-hidden">
+      <!-- Subtle Architectural Grid Texture -->
+      <div class="absolute inset-0 opacity-[0.04]" style="background-image: linear-gradient(to right, #B08D57 1px, transparent 1px), linear-gradient(to bottom, #B08D57 1px, transparent 1px); background-size: 56px 56px;"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 md:pt-24 md:pb-20">
+        <div class="max-w-4xl">
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2.5 text-xs sm:text-sm tracking-[0.16em] uppercase text-brass font-medium mb-6">
+            <span class="w-8 h-px bg-brass"></span>
+            <span>Delhi-NCR &amp; Uttar Pradesh &middot; High Courts, District Courts &amp; Tribunals</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-white mb-6">
+            Strategic Litigation Counsel &amp; Comprehensive Legal Advisory Across Delhi-NCR and Uttar Pradesh.
+          </h1>
+
+          <!-- Subtext -->
+          <p class="text-base sm:text-lg text-white/75 leading-relaxed max-w-2xl mb-8 font-light">
+            NBA Associate advises corporations, MSMEs, and individual clients with rigorous courtroom advocacy, precise pleadings, and practical commercial counsel.
+          </p>
+
+          <!-- Practice Pill Strip -->
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-brass-light/95 font-medium mb-10">
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Criminal Defence</span>
+            <span class="text-white/30">&middot;</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Commercial &amp; IBC</span>
+            <span class="text-white/30">&middot;</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Civil &amp; Property</span>
+            <span class="text-white/30">&middot;</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Matrimonial</span>
+            <span class="text-white/30">&middot;</span>
+            <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Consumer &amp; Corporate</span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+            <button
+              type="button"
+              onclick="openConsultModal()"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-brass hover:bg-brass-light text-navy font-semibold text-sm sm:text-base transition shadow-lg shadow-black/20"
+            >
+              Schedule a Consultation
+            </button>
+            <a
+              href="#practice"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-md border border-white/20 hover:border-brass text-white hover:text-brass font-medium text-sm sm:text-base transition"
+            >
+              Explore Practice Areas &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Column Metrics Strip -->
+      <div class="relative border-t border-white/10 bg-navy-dark/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
+            <div class="py-7 md:pr-8">
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-brass mb-1">15+ Years</div>
+              <div class="text-xs sm:text-sm text-white/75 leading-snug">
+                Combined Litigation &amp; Advisory Bar Standing
+              </div>
+            </div>
+            <div class="py-7 md:px-8">
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-brass mb-1">Delhi &amp; UP</div>
+              <div class="text-xs sm:text-sm text-white/75 leading-snug">
+                High Court, District Courts, NCLT &amp; NCDRC Practice
+              </div>
+            </div>
+            <div class="py-7 md:pl-8">
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-brass mb-1">Full-Service</div>
+              <div class="text-xs sm:text-sm text-white/75 leading-snug">
+                Original, Appellate, Advisory &amp; Regulatory Representation
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BAND 02 — PRACTICE AREAS ==================== -->
+    <section id="practice" class="bg-ivory py-20 md:py-24 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-3">02 &mdash; Practice</div>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy">Our Practice Areas</h2>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md leading-relaxed">
+            Focused representation spanning trial courts, tribunals, and High Courts. Select any practice area below to inspect key statutes and scope.
+          </p>
+        </div>
+
+        <!-- 12 Numbered Cards Grid (rendered via JS for clean interactivity) -->
+        <div id="practiceGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Injected by script -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. BAND 03 — FORUMS & COURTS MARQUEE ==================== -->
+    <section class="bg-white py-14 border-b border-slate-200/80 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brass">03 &mdash; Forums</div>
+          <div class="font-serif text-2xl sm:text-3xl font-semibold text-navy">Regular Representation Before</div>
+        </div>
+      </div>
+
+      <div class="marquee-wrapper relative w-full overflow-hidden py-4 bg-ivory/60 border-y border-slate-200/70">
+        <!-- Edge Fade Gradients -->
+        <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-ivory/95 to-transparent z-10"></div>
+        <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-ivory/95 to-transparent z-10"></div>
+
+        <div id="forumsMarquee" class="marquee-track items-center gap-8 px-4">
+          <!-- Duplicated via JS for seamless looping -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BAND 04 — THE FIRM (FOUNDERS & WHY US) ==================== -->
+    <section id="team" class="bg-ivory py-20 md:py-24 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-3">04 &mdash; The Firm</div>
+          <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy">Founding Counsel &amp; Philosophy</h2>
+        </div>
+
+        <!-- Founders Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+          <!-- Founder 1 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-full bg-navy text-brass font-serif text-xl font-bold flex items-center justify-center shrink-0 border border-brass/40">
+                    MP
+                  </div>
+                  <div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-tight">Managing Partner</h3>
+                    <div class="text-xs uppercase tracking-[0.14em] text-brass font-semibold mt-1">Co-Founder &amp; Senior Litigation Counsel</div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Enrolled with the Bar Council of Delhi. Leads High Court writ and appellate strategy, commercial &amp; IBC litigation, civil property disputes, and criminal defence across Delhi and Uttar Pradesh.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs text-navy/80 font-medium">
+              <span class="px-2.5 py-1 rounded bg-ivory border border-slate-200">High Court Writs</span>
+              <span class="px-2.5 py-1 rounded bg-ivory border border-slate-200">IBC &amp; Commercial</span>
+              <span class="px-2.5 py-1 rounded bg-ivory border border-slate-200">Criminal Defence</span>
+            </div>
+          </div>
+
+          <!-- Founder 2 -->
+          <div class="bg-white rounded-xl border border-slate-200 p-7 sm:p-9 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 rounded-full bg-navy text-brass font-serif text-xl font-bold flex items-center justify-center shrink-0 border border-brass/40">
+                    SP
+                  </div>
+                  <div>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy leading-tight">Senior Partner</h3>
+                    <div class="text-xs uppercase tracking-[0.14em] text-brass font-semibold mt-1">Co-Founder &amp; Advocate</div>
+                  </div>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                Practices across Delhi District Courts and NCR forums, leading matrimonial litigation, consumer disputes, criminal trials, and corporate/contractual advisory.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2 text-xs text-navy/80 font-medium">
+              <span class="px-2.5 py-1 rounded bg-ivory border border-slate-200">Matrimonial &amp; Family</span>
+              <span class="px-2.5 py-1 rounded bg-ivory border border-slate-200">Consumer &amp; NCDRC</span>
+              <span class="px-2.5 py-1 rounded bg-ivory border border-slate-200">Corporate Advisory</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why NBA Associate (6-Card Differentiator Grid) -->
+        <div class="mb-8">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy">Why NBA Associate</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-xl border border-slate-200/90 p-6">
+            <div class="text-brass font-serif text-2xl font-bold mb-2">01</div>
+            <h4 class="font-semibold text-navy mb-2">Cross-Jurisdictional Reach</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">Seamless appearance across Delhi High Court, Allahabad High Court, all Delhi District Courts, and NCR forums.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200/90 p-6">
+            <div class="text-brass font-serif text-2xl font-bold mb-2">02</div>
+            <h4 class="font-semibold text-navy mb-2">Pleading &amp; Procedural Rigour</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">Precision-drafted pleadings grounded in updated BNS/BNSS/BSA and commercial statutory frameworks.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200/90 p-6">
+            <div class="text-brass font-serif text-2xl font-bold mb-2">03</div>
+            <h4 class="font-semibold text-navy mb-2">Partner-Led Attention</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">Direct involvement of founding advocates from case strategy through final arguments.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200/90 p-6">
+            <div class="text-brass font-serif text-2xl font-bold mb-2">04</div>
+            <h4 class="font-semibold text-navy mb-2">Commercial &amp; Practical Focus</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">Advice calibrated to protect business continuity, timelines, and enforceability.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200/90 p-6">
+            <div class="text-brass font-serif text-2xl font-bold mb-2">05</div>
+            <h4 class="font-semibold text-navy mb-2">Comprehensive Forum Coverage</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">Single-window counsel spanning trial courts, tribunals (NCLT/NCDRC), and High Courts.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200/90 p-6">
+            <div class="text-brass font-serif text-2xl font-bold mb-2">06</div>
+            <h4 class="font-semibold text-navy mb-2">Transparent Case Management</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">Structured milestone updates, verified case-law research, and clear pre-filing checklists.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. BAND 05 — CONSULT US ==================== -->
+    <section id="contact" class="bg-white py-20 md:py-24 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Column: Direct Contact -->
+          <div class="lg:col-span-6">
+            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-3">05 &mdash; Consult Us</div>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy mb-5">Speak with our counsel.</h2>
+            <p class="text-slate-600 text-base leading-relaxed mb-8 max-w-lg">
+              Reach out for a confidential consultation regarding litigation, statutory notices, or corporate advisory. Our office responds within one working day.
+            </p>
+
+            <div class="space-y-4 mb-9">
+              <a href="tel:+919800000000" class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 hover:border-brass transition bg-ivory/50 group">
+                <div class="w-11 h-11 rounded-lg bg-navy text-brass flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-slate-500 font-medium">Direct Telephone</div>
+                  <div class="text-base sm:text-lg font-semibold text-navy group-hover:text-brass transition">+91 98000 00000</div>
+                </div>
+              </a>
+
+              <a href="mailto:contact@nbaassociate.com?subject=Legal%20Consultation%20Inquiry" class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 hover:border-brass transition bg-ivory/50 group">
+                <div class="w-11 h-11 rounded-lg bg-navy text-brass flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-slate-500 font-medium">Official Email</div>
+                  <div class="text-base sm:text-lg font-semibold text-navy group-hover:text-brass transition break-all">contact@nbaassociate.com</div>
+                </div>
+              </a>
+            </div>
+
+            <button
+              type="button"
+              onclick="openConsultModal()"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-md bg-navy hover:bg-navy-light text-white font-semibold text-sm sm:text-base transition shadow-sm"
+            >
+              Book a Consultation
+            </button>
+          </div>
+
+          <!-- Right Column: Interactive Office Tabs Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-ivory rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+              <!-- Office Tab Toggle -->
+              <div class="flex rounded-lg bg-white p-1 border border-slate-200 mb-6" role="tablist">
+                <button
+                  id="tabPrimary"
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  onclick="switchOfficeTab('primary')"
+                  class="flex-1 py-2.5 px-3 rounded-md text-xs sm:text-sm font-semibold transition bg-navy text-white shadow-sm"
+                >
+                  Primary Office
+                </button>
+                <button
+                  id="tabChamber"
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  onclick="switchOfficeTab('chamber')"
+                  class="flex-1 py-2.5 px-3 rounded-md text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-navy"
+                >
+                  Court Chamber
+                </button>
+              </div>
+
+              <!-- Office Details Content -->
+              <div id="officePrimaryPanel">
+                <div class="text-xs font-semibold uppercase tracking-[0.16em] text-brass mb-2">Delhi-NCR Head Office</div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">NBA Associate Chambers</h3>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5">
+                  Corporate &amp; Litigation Office,<br />
+                  New Delhi / NCR,<br />
+                  India
+                </p>
+                <div class="text-xs text-slate-500 bg-white rounded-lg border border-slate-200/80 p-3.5">
+                  Ideal for client conferences, corporate briefings, document review, and pre-litigation consultations.
+                </div>
+              </div>
+
+              <div id="officeChamberPanel" class="hidden">
+                <div class="text-xs font-semibold uppercase tracking-[0.16em] text-brass mb-2">Delhi District &amp; High Court Chamber</div>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-navy mb-3">Lawyers Chambers</h3>
+                <p class="text-slate-700 text-sm sm:text-base leading-relaxed mb-5">
+                  Lawyers Chambers Block,<br />
+                  Delhi Court Complex,<br />
+                  New Delhi &ndash; 110001
+                </p>
+                <div class="text-xs text-slate-500 bg-white rounded-lg border border-slate-200/80 p-3.5">
+                  Court-day appearances, urgent bail filings, case-file inspections, and brief conferences by prior appointment.
+                </div>
+              </div>
+
+              <!-- Working Hours -->
+              <div class="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between gap-4 text-xs sm:text-sm">
+                <span class="font-semibold text-navy">Working Hours</span>
+                <span class="text-slate-600 text-right">Monday &ndash; Saturday &middot; 10:00 AM &ndash; 7:00 PM IST</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. BAND 06 — LEGAL INSIGHTS ==================== -->
+    <section id="insights" class="bg-ivory py-20 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-3">06 &mdash; Journal</div>
+            <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-navy">Legal Insights</h2>
+          </div>
+          <a
+            href="#insights"
+            onclick="openArticleModal(0); return false;"
+            class="text-sm font-semibold text-navy hover:text-brass transition inline-flex items-center gap-1.5"
+          >
+            View All Articles &rarr;
+          </a>
+        </div>
+
+        <div id="insightsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 8. FOOTER (DARK NAVY ARCHITECTURAL BLOCK) ==================== -->
+  <footer class="bg-navy text-white pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Column 1: Brand -->
+        <div>
+          <div class="font-serif text-2xl font-semibold text-white">NBA Associate</div>
+          <div class="text-[10px] tracking-[0.22em] uppercase text-brass font-medium mb-4">Legal Consultants</div>
+          <p class="text-sm text-white/70 leading-relaxed mb-4">
+            Litigation, arbitration, and regulatory counsel serving corporations, MSMEs, and individuals across Delhi-NCR and Uttar Pradesh.
+          </p>
+          <div class="space-y-1.5 text-sm text-white/80">
+            <div><a href="tel:+919800000000" class="hover:text-brass transition">+91 98000 00000</a></div>
+            <div><a href="mailto:contact@nbaassociate.com" class="hover:text-brass transition">contact@nbaassociate.com</a></div>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-brass mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><a href="#top" class="hover:text-brass transition">Home</a></li>
+            <li><a href="#about" class="hover:text-brass transition">About Us</a></li>
+            <li><a href="#team" class="hover:text-brass transition">Founders &amp; Team</a></li>
+            <li><a href="#practice" class="hover:text-brass transition">Practice Areas</a></li>
+            <li><a href="#insights" class="hover:text-brass transition">Legal Insights</a></li>
+            <li><a href="#contact" class="hover:text-brass transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Key Practice Areas -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-brass mb-4">Key Practice Areas</h4>
+          <ul class="space-y-2.5 text-sm text-white/75">
+            <li><button type="button" onclick="openPracticeModal(0)" class="hover:text-brass transition text-left">Criminal Defence &amp; Bail</button></li>
+            <li><button type="button" onclick="openPracticeModal(1)" class="hover:text-brass transition text-left">Sec. 138 NI Act &amp; Recovery</button></li>
+            <li><button type="button" onclick="openPracticeModal(2)" class="hover:text-brass transition text-left">IBC &amp; NCLT</button></li>
+            <li><button type="button" onclick="openPracticeModal(3)" class="hover:text-brass transition text-left">Civil &amp; Property Suits</button></li>
+            <li><button type="button" onclick="openPracticeModal(4)" class="hover:text-brass transition text-left">High Court Writs</button></li>
+            <li><button type="button" onclick="openPracticeModal(5)" class="hover:text-brass transition text-left">Matrimonial &amp; Consumer</button></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Office -->
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-[0.18em] text-brass mb-4">Offices</h4>
+          <div class="space-y-4 text-sm text-white/75 leading-relaxed">
+            <div>
+              <div class="text-white font-medium">Primary Office (NCR)</div>
+              Corporate &amp; Litigation Office, New Delhi / NCR, India
+            </div>
+            <div>
+              <div class="text-white font-medium">Court Chamber</div>
+              Lawyers Chambers Block, Delhi Court Complex, New Delhi &ndash; 110001
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+        <div>&copy; 2026 NBA Associate. All Rights Reserved.</div>
+        <button
+          type="button"
+          onclick="openBciModal()"
+          class="text-brass-light hover:text-brass underline underline-offset-4 transition"
+        >
+          Bar Council of India (Rule 36) Disclaimer
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: BCI RULE 36 DISCLAIMER ==================== -->
+  <div id="bciModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="modal-enter bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-brass/40 overflow-hidden">
+      <div class="bg-navy px-6 py-5 border-b border-white/10">
+        <div class="text-[11px] uppercase tracking-[0.2em] text-brass font-semibold mb-1">Statutory Notice</div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Bar Council of India Disclaimer</h3>
+      </div>
+      <div class="p-6 sm:p-7 text-sm text-slate-700 leading-relaxed space-y-3 custom-scroll max-h-[60vh] overflow-y-auto">
+        <p>
+          As per the rules of the <strong>Bar Council of India</strong> (Rule 36, Chapter II, Part VI), advocates and law firms are not permitted to solicit work or advertise. By clicking <strong>&ldquo;I Agree &amp; Enter&rdquo;</strong> below, the user acknowledges that:
+        </p>
+        <ul class="list-disc pl-5 space-y-1.5 text-slate-600">
+          <li>There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from <strong>NBA Associate</strong> to solicit any work through this website.</li>
+          <li>The user wishes to gain more information about NBA Associate for their own information and use.</li>
+          <li>The information provided herein is purely informational and should not be construed as legal advice or creating an advocate-client relationship.</li>
+        </ul>
+      </div>
+      <div class="px-6 py-4 bg-ivory border-t border-slate-200 flex justify-end">
+        <button
+          type="button"
+          onclick="acceptBciDisclaimer()"
+          class="px-6 py-2.5 rounded-md bg-navy hover:bg-navy-light text-white font-semibold text-sm transition"
+        >
+          I Agree &amp; Enter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PRACTICE AREA DETAIL ==================== -->
+  <div id="practiceModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="backdropClose(event, 'practiceModal')">
+    <div class="modal-enter bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div id="pmNumber" class="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-1">01 &mdash; Practice Area</div>
+          <h3 id="pmTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-white">Practice Title</h3>
+        </div>
+        <button type="button" onclick="closeModal('practiceModal')" class="text-white/70 hover:text-brass p-1" aria-label="Close modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="p-6 sm:p-7 space-y-5 custom-scroll max-h-[65vh] overflow-y-auto">
+        <p id="pmDesc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-navy mb-2">Key Statutes &amp; Frameworks</div>
+          <div id="pmStatutes" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-navy mb-2">Typical Scope &amp; Representation</div>
+          <ul id="pmScope" class="list-disc pl-5 space-y-1.5 text-sm text-slate-600"></ul>
+        </div>
+      </div>
+      <div class="px-6 py-4 bg-ivory border-t border-slate-200 flex flex-col sm:flex-row justify-end gap-3">
+        <button type="button" onclick="closeModal('practiceModal')" class="px-5 py-2.5 rounded-md border border-slate-300 text-slate-700 hover:bg-white text-sm font-medium transition">
+          Close
+        </button>
+        <button id="pmConsultBtn" type="button" class="px-5 py-2.5 rounded-md bg-brass hover:bg-brass-light text-navy font-semibold text-sm transition">
+          Consult on this matter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CONSULTATION BOOKING (MAIL-BASED CONTACT US) ==================== -->
+  <div id="consultModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="backdropClose(event, 'consultModal')">
+    <div class="modal-enter bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-[0.2em] text-brass mb-1">Confidential Email Inquiry</div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-white">Schedule a Consultation</h3>
+        </div>
+        <button type="button" onclick="closeModal('consultModal')" class="text-white/70 hover:text-brass p-1" aria-label="Close modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <form id="consultForm" onsubmit="submitConsultation(event)" class="p-6 space-y-4">
+        <!-- Email Launch Confirmation State -->
+        <div id="consultSuccess" class="hidden space-y-4">
+          <div class="rounded-lg bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900">
+            <div class="font-semibold mb-1">Email Draft Prepared</div>
+            Your default mail application has been triggered with your consultation details addressed to <strong>contact@nbaassociate.com</strong>. Please click <strong>Send</strong> in your mail client to complete delivery.
+          </div>
+
+          <div class="rounded-lg bg-ivory border border-slate-200 p-4 text-xs text-slate-700 space-y-2">
+            <div class="font-semibold text-navy uppercase tracking-wider">If your mail app didn&rsquo;t open automatically:</div>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a
+                id="consultMailtoFallback"
+                href="mailto:contact@nbaassociate.com"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-navy hover:bg-navy-light text-white font-semibold text-xs transition"
+              >
+                Open Email App
+              </a>
+              <button
+                type="button"
+                onclick="copyConsultationText()"
+                id="copyConsultBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-slate-300 bg-white hover:border-brass text-navy font-semibold text-xs transition"
+              >
+                Copy Inquiry Details
+              </button>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-500">
+            For urgent court matters, call directly at <a href="tel:+919800000000" class="font-semibold text-navy hover:text-brass">+91 98000 00000</a>.
+          </div>
+        </div>
+
+        <div id="consultFields" class="space-y-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Full Name *</label>
+            <input id="cName" type="text" required placeholder="e.g., Arjun Mehta" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="cPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Phone *</label>
+              <input id="cPhone" type="tel" required placeholder="+91 XXXXX XXXXX" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass" />
+            </div>
+            <div>
+              <label for="cEmail" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Email</label>
+              <input id="cEmail" type="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass" />
+            </div>
+          </div>
+          <div>
+            <label for="cPractice" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Practice Area</label>
+            <select id="cPractice" class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm bg-white focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div>
+            <label for="cMessage" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Brief Summary of Matter</label>
+            <textarea id="cMessage" rows="3" placeholder="Share court/forum, urgency, or notice date (do not include confidential secrets)." class="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass"></textarea>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeModal('consultModal')" class="px-4 py-2.5 rounded-md border border-slate-300 text-slate-700 hover:bg-ivory text-sm font-medium transition">
+            Close
+          </button>
+          <button id="consultSubmitBtn" type="submit" class="px-6 py-2.5 rounded-md bg-navy hover:bg-navy-light text-white font-semibold text-sm transition inline-flex items-center gap-2">
+            <svg class="w-4 h-4 text-brass" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+            </svg>
+            Send via Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ARTICLE PREVIEW ==================== -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4" onclick="backdropClose(event, 'articleModal')">
+    <div class="modal-enter bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy px-6 py-5 flex items-start justify-between gap-4">
+        <div>
+          <div id="amMeta" class="text-xs font-semibold uppercase tracking-[0.18em] text-brass mb-1.5">Legal Note</div>
+          <h3 id="amTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-white leading-snug">Article Title</h3>
+        </div>
+        <button type="button" onclick="closeModal('articleModal')" class="text-white/70 hover:text-brass p-1 shrink-0" aria-label="Close modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div id="amBody" class="p-6 sm:p-8 text-sm sm:text-base text-slate-700 leading-relaxed space-y-4 custom-scroll max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-6 py-4 bg-ivory border-t border-slate-200 flex items-center justify-between gap-4">
+        <span class="text-xs text-slate-500">Informational legal note &mdash; not legal advice.</span>
+        <button type="button" onclick="closeModal('articleModal')" class="px-5 py-2 rounded-md bg-navy text-white text-sm font-semibold hover:bg-navy-light transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    const FIRM_EMAIL = 'contact@nbaassociate.com';
+    let lastFormattedInquiry = '';
+
+    // 1. Practice Areas Data (12 numbered cards)
+    const practiceAreas = [
+      {
+        num: '01',
+        title: 'Criminal Defence & Bail',
+        summary: 'Regular and anticipatory bail, trials, criminal revisions, protest petitions, BNSS miscellaneous applications, and High Court quashing petitions.',
+        statutes: ['BNS, 2023', 'BNSS, 2023', 'BSA, 2023', 'IPC / CrPC (Pending Matters)'],
+        scope: [
+          'Anticipatory & regular bail before Sessions Courts and High Courts',
+          'Quashing petitions under Section 528 BNSS / Section 482 CrPC',
+          'Criminal revisions, appeals, protest petitions & trial defence'
+        ]
+      },
+      {
+        num: '02',
+        title: 'Commercial Recovery & Sec. 138 NI Act',
+        summary: 'Cheque dishonour prosecutions and defence under Section 138 N.I. Act, summary suits, and B2B contractual debt recovery.',
+        statutes: ['Negotiable Instruments Act, 1881', 'CPC Order XXXVII', 'Commercial Courts Act'],
+        scope: [
+          'Statutory demand notices and Sec. 138 complaint filing/defence',
+          'Summary recovery suits for unpaid invoices and loans',
+          'Execution proceedings and attachment orders'
+        ]
+      },
+      {
+        num: '03',
+        title: 'Insolvency & Bankruptcy (IBC / NCLT)',
+        summary: 'Corporate insolvency resolution (CIRP), creditor/corporate debtor representation, and company law disputes before NCLT.',
+        statutes: ['IBC, 2016', 'Companies Act, 2013', 'NCLT Rules'],
+        scope: [
+          'Section 7 & Section 9 applications and Section 8 demand notices',
+          'Defence of Corporate Debtors and resolution plan advisory',
+          'Oppression & mismanagement petitions (Sections 241–242)'
+        ]
+      },
+      {
+        num: '04',
+        title: 'Civil & Property Litigation',
+        summary: 'Title and possession suits, injunctions, partition, specific performance, landlord-tenant disputes, and execution proceedings.',
+        statutes: ['Specific Relief Act, 1963', 'Transfer of Property Act', 'CPC, 1908'],
+        scope: [
+          'Suits for declaration, permanent & mandatory injunction',
+          'Partition, specific performance & mesne profits claims',
+          'Landlord-tenant eviction and rent recovery litigation'
+        ]
+      },
+      {
+        num: '05',
+        title: 'Writ & Constitutional Jurisdiction',
+        summary: 'Writ petitions under Articles 226 & 227, appellate and original side litigation before the High Court of Delhi and Allahabad High Court.',
+        statutes: ['Constitution of India (Arts. 226 & 227)', 'High Court Original Side Rules'],
+        scope: [
+          'Writs against arbitrary administrative or regulatory action',
+          'Supervisory petitions under Article 227 challenging trial orders',
+          'First appeals, regular second appeals & urgent interim stays'
+        ]
+      },
+      {
+        num: '06',
+        title: 'Matrimonial & Family Law',
+        summary: 'Divorce, maintenance, domestic violence, child custody, restitution, and mediated family settlements.',
+        statutes: ['Hindu Marriage Act, 1955', 'PWDVA, 2005', 'Sec. 144 BNSS / Sec. 125 CrPC'],
+        scope: [
+          'Mutual consent and contested divorce proceedings',
+          'Interim maintenance, alimony, custody & visitation rights',
+          'Mediation and comprehensive settlement agreements'
+        ]
+      },
+      {
+        num: '07',
+        title: 'Consumer Protection & NCDRC',
+        summary: 'Consumer complaints, appeals, and defence before District, State, and National Consumer Disputes Redressal Commissions (NCDRC).',
+        statutes: ['Consumer Protection Act, 2019', 'RERA, 2016'],
+        scope: [
+          'Real estate delay, insurance, banking & deficiency-in-service claims',
+          'First appeals and revision petitions before SCDRC & NCDRC',
+          'Defence strategy for corporate service providers'
+        ]
+      },
+      {
+        num: '08',
+        title: 'Probate, Succession & Wills',
+        summary: 'Drafting of wills, probate petitions, letters of administration, and succession certificates.',
+        statutes: ['Indian Succession Act, 1925', 'Hindu Succession Act, 1956'],
+        scope: [
+          'Drafting and registration advisory for wills and family trusts',
+          'Probate petitions and Letters of Administration',
+          'Succession certificates for movable and financial assets'
+        ]
+      },
+      {
+        num: '09',
+        title: 'Corporate & Regulatory Advisory',
+        summary: 'Contract drafting, vetting, commercial compliance, board governance, and statutory notices.',
+        statutes: ['Indian Contract Act, 1872', 'Companies Act, 2013', 'MSMED Act'],
+        scope: [
+          'Commercial agreements, NDAs, MoUs & vendor contracts',
+          'Board governance, statutory compliance & legal risk review',
+          'Regulatory show-cause replies and legal demand notices'
+        ]
+      },
+      {
+        num: '10',
+        title: 'Arbitration & Dispute Resolution',
+        summary: 'Domestic commercial arbitration, Section 9/11/34 proceedings, and negotiated pre-litigation settlements.',
+        statutes: ['Arbitration & Conciliation Act, 1996', 'Mediation Act, 2023'],
+        scope: [
+          'Section 9 interim relief and Section 11 arbitrator appointments',
+          'Conducting domestic arbitral proceedings & witness cross-examination',
+          'Section 34 setting-aside petitions and award enforcement'
+        ]
+      },
+      {
+        num: '11',
+        title: 'Revenue & Land Mutation Matters',
+        summary: 'Agricultural and urban land mutation, revenue court proceedings (including UP Revenue Code matters), and title due diligence.',
+        statutes: ['UP Revenue Code, 2006', 'Registration Act, 1908'],
+        scope: [
+          'Mutation, demarcation & correction of revenue records',
+          'Revenue appeals and revisions before Commissioner/Board',
+          '30-year chain-of-title verification and due diligence reports'
+        ]
+      },
+      {
+        num: '12',
+        title: 'Pre-Litigation & Legal Opinions',
+        summary: 'Formal legal opinions, statutory demand notices, electronic evidence compliance (Section 63(4) BSA), and litigation risk audits.',
+        statutes: ['Bharatiya Sakshya Adhiniyam, 2023', 'IT Act, 2000'],
+        scope: [
+          'Written legal opinions for boards, lenders & promoters',
+          'Section 63(4) BSA electronic evidence hash-value checklists',
+          'Pre-litigation strategy, settlement negotiation & risk audits'
+        ]
+      }
+    ];
+
+    // 2. Courts & Tribunals Marquee Data
+    const forums = [
+      'High Court of Delhi',
+      'Allahabad High Court',
+      'Karkardooma Courts',
+      'Saket Courts',
+      'Tis Hazari Courts',
+      'Patiala House Courts',
+      'Dwarka Courts',
+      'Ghaziabad District Courts',
+      'Gautam Budh Nagar Courts',
+      'Faridabad & Gurugram Courts',
+      'NCLT',
+      'NCDRC'
+    ];
+
+    // 3. Legal Insights Articles Data
+    const articles = [
+      {
+        date: 'Practice Note · Evidence Law',
+        title: 'Electronic Evidence Under Section 63(4) of the Bharatiya Sakshya Adhiniyam, 2023',
+        excerpt: 'Practical checklist for hash-value certification, custodian declarations, and admissibility in commercial and criminal trials.',
+        paragraphs: [
+          'With the Bharatiya Sakshya Adhiniyam, 2023 (BSA) replacing the Indian Evidence Act, 1872, litigants relying on emails, WhatsApp chats, CCTV footage, and server logs must adhere strictly to Section 63(4).',
+          'Unlike the erstwhile Section 65B(4) certificate, the BSA introduces a structured two-part Schedule format requiring both the custodian of the device/record and an expert to specify the device details and verify the hash value generated by a recognized algorithm (e.g., SHA-256).',
+          'Key Practice Takeaway: Preserve original electronic media early, document chain-of-custody logs, and ensure the Section 63(4) certificate accompanies the electronic record at the stage of filing to avoid evidentiary objections during cross-examination.'
+        ]
+      },
+      {
+        date: 'Commercial Recovery · Strategy',
+        title: 'Section 138 N.I. Act vs. IBC Demand Notices',
+        excerpt: 'Choosing the right statutory recovery route for unpaid corporate invoices, weighing timelines, defenses, and commercial leverage.',
+        paragraphs: [
+          'When corporate invoices remain unpaid, creditors frequently debate between initiating criminal prosecution for cheque dishonour under Section 138 of the Negotiable Instruments Act, 1881 and issuing a Section 8 demand notice under the Insolvency and Bankruptcy Code, 2016 (IBC).',
+          'IBC is designed for insolvency resolution rather than pure debt collection. If a corporate debtor demonstrates a pre-existing dispute prior to the demand notice, the NCLT will dismiss a Section 9 petition. Conversely, Section 138 carries statutory presumptions in favour of the payee once a cheque is dishonoured and strict notice timelines are met.',
+          'Key Practice Takeaway: Audit correspondence for any prior quality/delivery disputes, verify limitation, and evaluate whether simultaneous or sequential proceedings best protect commercial recovery.'
+        ]
+      },
+      {
+        date: 'Constitutional Law · High Courts',
+        title: 'Writ Jurisdiction Under Articles 226 & 227 in Commercial & Regulatory Disputes',
+        excerpt: 'Maintainability, alternative remedy exceptions, and securing urgent interim relief before High Courts.',
+        paragraphs: [
+          'High Courts exercising writ jurisdiction under Article 226 possess wide powers to restrain arbitrary state action, while Article 227 confers supervisory jurisdiction over subordinate courts and tribunals.',
+          'Although the existence of an alternative statutory remedy generally counsels self-restraint, writ petitions remain maintainable where there is a breach of natural justice, lack of inherent jurisdiction, or infringement of fundamental rights.',
+          'Key Practice Takeaway: Plead the specific jurisdictional error clearly, annex complete records, and establish irreparable injury alongside the balance of convenience when seeking urgent interim protection.'
+        ]
+      }
+    ];
+
+    // Render Practice Areas Grid & Populate Consultation Select
+    function renderPracticeGrid() {
+      const grid = document.getElementById('practiceGrid');
+      const select = document.getElementById('cPractice');
+
+      grid.innerHTML = practiceAreas.map((item, idx) => `
+        <div class="practice-card bg-white rounded-xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-serif text-2xl font-bold text-brass">${item.num}</span>
+              <span class="w-8 h-px bg-brass/40"></span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-navy leading-snug mb-3">${item.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">${item.summary}</p>
+          </div>
+          <button
+            type="button"
+            onclick="openPracticeModal(${idx})"
+            class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-brass transition w-fit"
+          >
+            Learn more <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      `).join('');
+
+      select.innerHTML = practiceAreas.map((item) =>
+        `<option value="${item.title}">${item.num}. ${item.title}</option>`
+      ).join('') + `<option value="General Legal Inquiry">General Legal Inquiry</option>`;
+    }
+
+    // Render Marquee (duplicated twice for seamless CSS loop)
+    function renderForumsMarquee() {
+      const track = document.getElementById('forumsMarquee');
+      const itemsHtml = forums.map((name) => `
+        <div class="flex items-center gap-8 shrink-0">
+          <span class="font-serif text-xl sm:text-2xl font-medium text-navy/85 tracking-wide whitespace-nowrap">${name}</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brass"></span>
+        </div>
+      `).join('');
+      track.innerHTML = itemsHtml + itemsHtml;
+    }
+
+    // Render Insights Grid
+    function renderInsightsGrid() {
+      const grid = document.getElementById('insightsGrid');
+      grid.innerHTML = articles.map((art, idx) => `
+        <article
+          onclick="openArticleModal(${idx})"
+          class="practice-card cursor-pointer bg-white rounded-xl border border-slate-200 p-6 sm:p-7 flex flex-col justify-between h-full"
+        >
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-[0.16em] text-brass mb-3">${art.date}</div>
+            <h3 class="font-serif text-2xl font-semibold text-navy leading-snug mb-3">${art.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">${art.excerpt}</p>
+          </div>
+          <span class="text-sm font-semibold text-navy hover:text-brass inline-flex items-center gap-1.5">
+            Read note <span aria-hidden="true">&rarr;</span>
+          </span>
+        </article>
+      `).join('');
+    }
+
+    // Office Tab Switcher
+    function switchOfficeTab(tab) {
+      const tabPrimary = document.getElementById('tabPrimary');
+      const tabChamber = document.getElementById('tabChamber');
+      const primaryPanel = document.getElementById('officePrimaryPanel');
+      const chamberPanel = document.getElementById('officeChamberPanel');
+
+      if (tab === 'primary') {
+        tabPrimary.className = 'flex-1 py-2.5 px-3 rounded-md text-xs sm:text-sm font-semibold transition bg-navy text-white shadow-sm';
+        tabChamber.className = 'flex-1 py-2.5 px-3 rounded-md text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-navy';
+        tabPrimary.setAttribute('aria-selected', 'true');
+        tabChamber.setAttribute('aria-selected', 'false');
+        primaryPanel.classList.remove('hidden');
+        chamberPanel.classList.add('hidden');
+      } else {
+        tabChamber.className = 'flex-1 py-2.5 px-3 rounded-md text-xs sm:text-sm font-semibold transition bg-navy text-white shadow-sm';
+        tabPrimary.className = 'flex-1 py-2.5 px-3 rounded-md text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-navy';
+        tabChamber.setAttribute('aria-selected', 'true');
+        tabPrimary.setAttribute('aria-selected', 'false');
+        chamberPanel.classList.remove('hidden');
+        primaryPanel.classList.add('hidden');
+      }
+    }
+
+    // Mobile Menu Controls
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const openIcon = document.getElementById('menuIconOpen');
+      const closeIcon = document.getElementById('menuIconClose');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      openIcon.classList.toggle('hidden', isHidden);
+      closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu').classList.add('hidden');
+      document.getElementById('menuIconOpen').classList.remove('hidden');
+      document.getElementById('menuIconClose').classList.add('hidden');
+    }
+
+    // Modal Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function backdropClose(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    // BCI Disclaimer Modal
+    function openBciModal() {
+      openModal('bciModal');
+    }
+
+    function acceptBciDisclaimer() {
+      try {
+        sessionStorage.setItem('nba_bci_accepted', 'true');
+      } catch (e) {
+        // Ignore storage restrictions
+      }
+      closeModal('bciModal');
+    }
+
+    // Practice Area Detail Modal
+    function openPracticeModal(index) {
+      const item = practiceAreas[index];
+      if (!item) return;
+
+      document.getElementById('pmNumber').textContent = `${item.num} — Practice Area`;
+      document.getElementById('pmTitle').textContent = item.title;
+      document.getElementById('pmDesc').textContent = item.summary;
+
+      document.getElementById('pmStatutes').innerHTML = item.statutes
+        .map((s) => `<span class="px-2.5 py-1 rounded bg-ivory border border-slate-200 text-xs font-medium text-navy">${s}</span>`)
+        .join('');
+
+      document.getElementById('pmScope').innerHTML = item.scope
+        .map((sc) => `<li>${sc}</li>`)
+        .join('');
+
+      document.getElementById('pmConsultBtn').onclick = () => {
+        closeModal('practiceModal');
+        openConsultModal(item.title);
+      };
+
+      openModal('practiceModal');
+    }
+
+    // Consultation Modal
+    function openConsultModal(preselectedPractice) {
+      const form = document.getElementById('consultForm');
+      const success = document.getElementById('consultSuccess');
+      const fields = document.getElementById('consultFields');
+      const submitBtn = document.getElementById('consultSubmitBtn');
+      const copyBtn = document.getElementById('copyConsultBtn');
+
+      form.reset();
+      success.classList.add('hidden');
+      fields.classList.remove('hidden');
+      submitBtn.classList.remove('hidden');
+      if (copyBtn) copyBtn.textContent = 'Copy Inquiry Details';
+
+      if (preselectedPractice) {
+        document.getElementById('cPractice').value = preselectedPractice;
+      }
+
+      openModal('consultModal');
+    }
+
+    function submitConsultation(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const email = document.getElementById('cEmail').value.trim() || 'Not provided';
+      const practice = document.getElementById('cPractice').value;
+      const message = document.getElementById('cMessage').value.trim() || 'No additional summary provided.';
+
+      const subject = `Consultation Request: ${practice} — ${name}`;
+      const bodyLines = [
+        'Dear NBA Associate Counsel,',
+        '',
+        'I would like to schedule a legal consultation. Please find my details below:',
+        '',
+        `Full Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Practice Area: ${practice}`,
+        '',
+        'Brief Summary of Matter:',
+        message,
+        '',
+        'Regards,',
+        name
+      ];
+      lastFormattedInquiry = bodyLines.join('\n');
+
+      const mailtoHref = `mailto:${FIRM_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastFormattedInquiry)}`;
+
+      document.getElementById('consultMailtoFallback').setAttribute('href', mailtoHref);
+      document.getElementById('consultFields').classList.add('hidden');
+      document.getElementById('consultSubmitBtn').classList.add('hidden');
+      document.getElementById('consultSuccess').classList.remove('hidden');
+
+      window.location.href = mailtoHref;
+    }
+
+    function copyConsultationText() {
+      if (!lastFormattedInquiry) return;
+      const btn = document.getElementById('copyConsultBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastFormattedInquiry).then(() => {
+          btn.textContent = 'Copied!';
+        });
+      }
+    }
+
+    // Article Preview Modal
+    function openArticleModal(index) {
+      const art = articles[index];
+      if (!art) return;
+
+      document.getElementById('amMeta').textContent = art.date;
+      document.getElementById('amTitle').textContent = art.title;
+      document.getElementById('amBody').innerHTML = art.paragraphs
+        .map((p) => `<p>${p}</p>`)
+        .join('');
+
+      openModal('articleModal');
+    }
+
+    // Keyboard Escape Support
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['practiceModal', 'consultModal', 'articleModal'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el.classList.contains('hidden')) closeModal(id);
+        });
+      }
+    });
+
+    // Initialize on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPracticeGrid();
+      renderForumsMarquee();
+      renderInsightsGrid();
+
+      let accepted = false;
+      try {
+        accepted = sessionStorage.getItem('nba_bci_accepted') === 'true';
+      } catch (e) {
+        accepted = false;
+      }
+      if (!accepted) {
+        openBciModal();
+      }
+    });
+  </script>
+</body>
+</html>

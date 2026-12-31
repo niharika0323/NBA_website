@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-sans), 'Inter', sans-serif;
+  color: #1E293B;
+  background-color: #F8F7F4;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Seamless Courts & Tribunals Marquee (GPU-accelerated) */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero Staggered Entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-animate {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hero-delay-2 {
+  animation-delay: 160ms;
+}
+
+.hero-delay-3 {
+  animation-delay: 240ms;
+}
+
+.hero-delay-4 {
+  animation-delay: 320ms;
+}
+
+/* Subtle Editorial Card Hover */
+.practice-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+  will-change: transform;
+}
+
+.practice-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 16px 32px -12px rgba(15, 30, 54, 0.14);
+  border-color: #B08D57;
+}
+
+/* Modal Backdrop & Enter Transition */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+  background-color: rgba(10, 21, 38, 0.72);
+}
+
+.modal-enter {
+  animation: modalFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Panel Switch Fade */
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-fade {
+  animation: panelFade 0.25s ease-out forwards;
+}
+
+/* Custom Scrollbar for Modals */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #F1F0EC;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #B08D57;
+  border-radius: 3px;
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-animate,
+  .modal-enter,
+  .panel-fade {
+    animation: none !important;
+  }
+  .practice-card {
+    transition: none !important;
+  }
+}
