@@ -1,24 +1,24 @@
 export const FIRM_INFO = {
-  name: 'NBA Associate',
+  name: 'The G.R. Law Office',
   tagline: 'Legal Consultants',
-  phoneDisplay: '+91 98000 00000',
-  phoneHref: 'tel:+919800000000',
-  email: 'contact@nbaassociate.com',
+  phoneDisplay: '+91 96675 53608',
+  phoneHref: 'tel:+919667553608',
+  email: 'advrcare1@gmail.com',
   hours: 'Monday – Saturday · 10:00 AM – 7:00 PM IST',
   offices: {
     primary: {
-      eyebrow: 'Delhi-NCR Head Office',
-      title: 'NBA Associate Chambers',
-      lines: ['Corporate & Litigation Office,', 'New Delhi / NCR,', 'India'],
+      eyebrow: 'Ghaziabad (NCR) Headquarters',
+      title: 'Pacific Business Park',
+      lines: ['B-139, Pacific Business Park,', 'Sahibabad, Ghaziabad,', 'Uttar Pradesh – 201010'],
       note: 'Ideal for client conferences, corporate briefings, document review, and pre-litigation consultations.',
-      footerLine: 'Corporate & Litigation Office, New Delhi / NCR, India',
+      footerLine: 'B-139, Pacific Business Park, Sahibabad, Ghaziabad, U.P. – 201010',
     },
     chamber: {
-      eyebrow: 'Delhi District & High Court Chamber',
-      title: 'Lawyers Chambers',
-      lines: ['Lawyers Chambers Block,', 'Delhi Court Complex,', 'New Delhi – 110001'],
+      eyebrow: 'Delhi District Court Chamber',
+      title: 'Karkardooma Courts',
+      lines: ['E-203, Lawyers Chambers,', 'Karkardooma Court Complex,', 'Delhi – 110032'],
       note: 'Court-day appearances, urgent bail filings, case-file inspections, and brief conferences by prior appointment.',
-      footerLine: 'Lawyers Chambers Block, Delhi Court Complex, New Delhi – 110001',
+      footerLine: 'E-203, Lawyers Chambers, Karkardooma Court, Delhi – 110032',
     },
   },
 };
@@ -206,17 +206,17 @@ export const FORUMS = [
 
 export const FOUNDERS = [
   {
-    initials: 'MP',
-    name: 'Managing Partner',
+    initials: 'RRP',
+    name: 'Rajeev Ranjan Pandey',
     role: 'Co-Founder & Senior Litigation Counsel',
-    bio: 'Enrolled with the Bar Council of Delhi. Leads High Court writ and appellate strategy, commercial & IBC litigation, civil property disputes, and criminal defence across Delhi and Uttar Pradesh.',
+    bio: 'LL.B. (Banaras Hindu University) · Enrolled with the Bar Council of Delhi (2007). Leads High Court writ and appellate strategy, commercial & IBC litigation, civil property disputes, and criminal defence across Delhi and Uttar Pradesh.',
     tags: ['High Court Writs', 'IBC & Commercial', 'Criminal Defence'],
   },
   {
-    initials: 'SP',
-    name: 'Senior Partner',
+    initials: 'GC',
+    name: 'Geetika Chaurasiya',
     role: 'Co-Founder & Advocate',
-    bio: 'Practices across Delhi District Courts and NCR forums, leading matrimonial litigation, consumer disputes, criminal trials, and corporate/contractual advisory.',
+    bio: 'Practices across Delhi District Courts (including Saket Courts) and NCR forums, leading matrimonial litigation, consumer disputes, criminal trials, and corporate/contractual advisory.',
     tags: ['Matrimonial & Family', 'Consumer & NCDRC', 'Corporate Advisory'],
   },
 ];

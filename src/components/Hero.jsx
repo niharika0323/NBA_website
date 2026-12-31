@@ -78,9 +78,9 @@ function Hero({ onOpenConsult }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
             <div className="py-6 sm:py-7 md:pr-8">
-              <div className="font-serif text-3xl sm:text-4xl font-semibold text-brass mb-1">15+ Years</div>
+              <div className="font-serif text-3xl sm:text-4xl font-semibold text-brass mb-1">19+ Years</div>
               <div className="text-xs sm:text-sm text-white/75 leading-snug">
-                Combined Litigation &amp; Advisory Bar Standing
+                Combined &amp; Founding Bar Standing (BCD Enrol. since 2007)
               </div>
             </div>
             <div className="py-6 sm:py-7 md:px-8">

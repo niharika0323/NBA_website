@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: 'NBA Associate — Legal Consultants & Advocates',
+  title: 'The G.R. Law Office — Legal Consultants',
   description:
     'Strategic litigation counsel and comprehensive legal advisory across Delhi-NCR and Uttar Pradesh.',
 };
