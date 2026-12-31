@@ -268,7 +268,6 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g., Arjun Mehta"
                   className="w-full px-3.5 py-2.5 rounded-md border border-slate-300 text-sm focus:outline-none focus:border-brass focus:ring-1 focus:ring-brass"
                 />
               </div>
