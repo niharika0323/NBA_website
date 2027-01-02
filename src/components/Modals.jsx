@@ -137,9 +137,6 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [submitted, setSubmitted] = useState(false);
-  const [mailtoHref, setMailtoHref] = useState('');
-  const [formattedBody, setFormattedBody] = useState('');
-  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (open) {
@@ -152,37 +149,10 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
       setIsSubmitting(false);
       setErrorMsg('');
       setSubmitted(false);
-      setMailtoHref('');
-      setFormattedBody('');
-      setCopied(false);
     }
   }, [open, preselectedPractice]);
 
   if (!open) return null;
-
-  const buildMailFallback = (cleanName, cleanPhone, cleanEmail, cleanMsg) => {
-    const subject = `Consultation Request: ${practice} — ${cleanName}`;
-    const body = [
-      `Dear ${FIRM_INFO.name} Counsel,`,
-      '',
-      'I would like to schedule a legal consultation. Please find my details below:',
-      '',
-      `Full Name: ${cleanName}`,
-      `Phone: ${cleanPhone}`,
-      `Email: ${cleanEmail || 'Not provided'}`,
-      `Practice Area: ${practice}`,
-      '',
-      'Brief Summary of Matter:',
-      cleanMsg || 'No additional summary provided.',
-      '',
-      'Regards,',
-      cleanName,
-    ].join('\n');
-
-    const href = `mailto:${FIRM_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setFormattedBody(body);
-    setMailtoHref(href);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -206,7 +176,6 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
       return;
     }
 
-    buildMailFallback(cleanName, cleanPhone, cleanEmail, cleanMsg);
     setIsSubmitting(true);
 
     try {
@@ -225,26 +194,43 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
 
       const data = await res.json().catch(() => ({}));
 
-      if (!res.ok) {
-        setErrorMsg(
-          data?.error || 'Could not send inquiry automatically. You can use the email app option below.'
-        );
+      if (res.ok) {
+        setSubmitted(true);
         return;
       }
 
-      setSubmitted(true);
+      // If no server API key is configured, send directly via FormSubmit
+      if (res.status === 503 && data?.configured === false) {
+        const fsRes = await fetch(`https://formsubmit.co/ajax/${FIRM_INFO.email}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            _subject: `Consultation Request: ${practice} — ${cleanName}`,
+            _template: 'table',
+            name: cleanName,
+            phone: cleanPhone,
+            email: cleanEmail || 'Not provided',
+            practice_area: practice,
+            message: cleanMsg || 'No additional summary provided.',
+          }),
+        });
+
+        const fsData = await fsRes.json().catch(() => ({}));
+        if (fsRes.ok && (fsData?.success === 'true' || fsData?.success === true)) {
+          setSubmitted(true);
+          return;
+        }
+      }
+
+      setErrorMsg(data?.error || 'Unable to send inquiry right now. Please try again or call us directly.');
     } catch {
-      setErrorMsg(
-        'Network error while sending. Please check your connection or use the email app option below.'
-      );
+      setErrorMsg('Network error while sending. Please check your connection and try again.');
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  const handleCopy = () => {
-    if (!formattedBody || !navigator.clipboard?.writeText) return;
-    navigator.clipboard.writeText(formattedBody).then(() => setCopied(true));
   };
 
   return (
@@ -317,25 +303,8 @@ export function ConsultModal({ open, preselectedPractice, onClose }) {
               />
 
               {errorMsg && (
-                <div role="alert" className="rounded-lg bg-red-50 border border-red-200 p-3.5 text-xs sm:text-sm text-red-800 space-y-2.5">
+                <div role="alert" className="rounded-lg bg-red-50 border border-red-200 p-3.5 text-xs sm:text-sm text-red-800">
                   <div className="font-medium">{errorMsg}</div>
-                  {mailtoHref && (
-                    <div className="flex flex-wrap gap-2">
-                      <a
-                        href={mailtoHref}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-navy hover:bg-navy-light text-white font-semibold text-xs transition"
-                      >
-                        Open Email App
-                      </a>
-                      <button
-                        type="button"
-                        onClick={handleCopy}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-red-300 bg-white hover:bg-red-50 text-red-900 font-semibold text-xs transition"
-                      >
-                        {copied ? 'Copied!' : 'Copy Inquiry Details'}
-                      </button>
-                    </div>
-                  )}
                 </div>
               )}
 
