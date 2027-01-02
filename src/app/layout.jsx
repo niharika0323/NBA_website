@@ -18,6 +18,7 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://thegrlawoffice.com'),
   title: 'The G.R. Law Office — Legal Consultants',
   description:
     'Strategic litigation counsel and comprehensive legal advisory across Delhi-NCR and Uttar Pradesh.',
